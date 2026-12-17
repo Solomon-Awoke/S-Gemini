@@ -5,7 +5,12 @@ import {
 } from "@google/generative-ai";
 
 const MODEL_NAME = "gemini-1.0-pro";
-const API_KEY = "REMOVED_GEMINI_KEY";
+// Read from .env (never commit it). Copy .env.example to .env and add your key.
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+
+if (!API_KEY) {
+  console.error("Missing VITE_GEMINI_API_KEY. Copy .env.example to .env and add your key.");
+}
 
 async function runChat(prompt) {
   try {
